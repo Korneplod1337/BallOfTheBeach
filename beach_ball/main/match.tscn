@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dm3d4hcyalqnq"]
+
+[ext_resource type="Texture2D" uid="uid://b0wuplso6j44p" path="res://image/beach.png" id="1_f162v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmt04"]
+size = Vector2(120, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogysd"]
+size = Vector2(535.5, 121)
+
+[node name="Match" type="Node2D" unique_id=809752690]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1892791912]
+texture = ExtResource("1_f162v")
+
+[node name="setka" type="StaticBody2D" parent="." unique_id=2114336522]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="setka" unique_id=1746118624]
+position = Vector2(0, 200)
+shape = SubResource("RectangleShape2D_fmt04")
+
+[node name="p2 goal" type="Area2D" parent="." unique_id=1481904481]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="p2 goal" unique_id=909113871]
+position = Vector2(331.25, 340)
+shape = SubResource("RectangleShape2D_ogysd")
+
+[node name="p1 goal2" type="Area2D" parent="." unique_id=236249923]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="p1 goal2" unique_id=3120082]
+position = Vector2(-333, 341)
+shape = SubResource("RectangleShape2D_ogysd")
