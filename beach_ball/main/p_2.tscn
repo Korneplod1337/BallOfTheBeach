@@ -1,17 +1,30 @@
 [gd_scene format=3 uid="uid://c4uxrpsm5lv53"]
 
-[ext_resource type="Texture2D" uid="uid://cva27qjb3x6y1" path="res://image/p1.png" id="1_qosft"]
+[ext_resource type="Texture2D" uid="uid://6e7l4tdfsqf7" path="res://image/p2.png" id="1_qosft"]
+[ext_resource type="Script" uid="uid://dd1knvmb8icc2" path="res://main/p_2.gd" id="1_sjdd3"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_fmt04"]
-radius = 220.31114
+[sub_resource type="CircleShape2D" id="CircleShape2D_sjdd3"]
+radius = 167.14664
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jv68p"]
+radius = 220.22716
 
 [node name="P1" type="CharacterBody2D" unique_id=936484000]
+scale = Vector2(0.5, 0.5)
+collision_mask = 3
+script = ExtResource("1_sjdd3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010879537]
-position = Vector2(-4, 107)
-scale = Vector2(0.5, 0.5)
+position = Vector2(3.9999995, 9)
+scale = Vector2(1.6722223, 1.6722223)
 texture = ExtResource("1_qosft")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859164230]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1192490847]
 position = Vector2(-1, 11)
-shape = SubResource("CircleShape2D_fmt04")
+shape = SubResource("CircleShape2D_sjdd3")
+
+[node name="PushArea" type="Area2D" parent="." unique_id=789446301]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea" unique_id=1360853889]
+position = Vector2(0, 12)
+shape = SubResource("CircleShape2D_jv68p")
