@@ -12,7 +12,8 @@ radius = 220.22716
 [node name="P1" type="CharacterBody2D" unique_id=936484000]
 physics_interpolation_mode = 1
 scale = Vector2(0.5, 0.5)
-collision_mask = 3
+collision_layer = 4
+collision_mask = 1
 script = ExtResource("1_aaxew")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010879537]
@@ -25,6 +26,9 @@ position = Vector2(-1, 11)
 shape = SubResource("CircleShape2D_fmt04")
 
 [node name="PushArea" type="Area2D" parent="." unique_id=1160030269]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea" unique_id=1201457998]
 position = Vector2(0, 12)

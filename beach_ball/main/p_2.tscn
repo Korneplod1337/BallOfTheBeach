@@ -9,9 +9,10 @@ radius = 167.14664
 [sub_resource type="CircleShape2D" id="CircleShape2D_jv68p"]
 radius = 220.22716
 
-[node name="P1" type="CharacterBody2D" unique_id=936484000]
+[node name="P2" type="CharacterBody2D" unique_id=936484000]
 scale = Vector2(0.5, 0.5)
-collision_mask = 3
+collision_layer = 4
+collision_mask = 1
 script = ExtResource("1_sjdd3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010879537]
@@ -24,6 +25,9 @@ position = Vector2(-1, 11)
 shape = SubResource("CircleShape2D_sjdd3")
 
 [node name="PushArea" type="Area2D" parent="." unique_id=789446301]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea" unique_id=1360853889]
 position = Vector2(0, 12)

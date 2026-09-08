@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://brrqlcfxqxfgf" path="res://ball.tscn" id="4_6ll1t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmt04"]
-size = Vector2(120, 500)
+size = Vector2(120, 378)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rp28k"]
 size = Vector2(128300, 19)
@@ -26,7 +26,7 @@ texture = ExtResource("1_f162v")
 [node name="setka" type="StaticBody2D" parent="." unique_id=2114336522]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="setka" unique_id=1746118624]
-position = Vector2(0, 106)
+position = Vector2(0, 167)
 shape = SubResource("RectangleShape2D_fmt04")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="setka" unique_id=1432975796]
@@ -56,10 +56,10 @@ position = Vector2(-335, 298)
 shape = SubResource("RectangleShape2D_ogysd")
 
 [node name="P1" parent="." unique_id=936484000 instance=ExtResource("2_h8n35")]
-position = Vector2(-411, 104)
+position = Vector2(-415, 243)
 
 [node name="P2" parent="." unique_id=1760641945 instance=ExtResource("3_6ll1t")]
-position = Vector2(445, 101)
+position = Vector2(456, 229)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1070289038]
 

@@ -2,55 +2,57 @@ extends CharacterBody2D
 
 const SPEED = 500.0
 const JUMP_VELOCITY = -700.0
-var push_force = 80.0
+const BOUNCE = 0.95
+const PLAYER_TRANSFER = 0.55
+const MIN_HIT_SPEED = 420.0
+const MAX_HIT_SPEED = 1100.0
+const HIT_RADIUS = 145.0
 
-# Флаг для прыжка
-var can_jump = false
+@onready var push_area: Area2D = $PushArea
+
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Проверяем, можем ли прыгать (только если действительно на полу)
-	can_jump = is_on_floor()
-	
-	# Handle jump.
-	if Input.is_action_just_pressed("p2w") and can_jump:
+	if Input.is_action_just_pressed("p2w") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-		# Небольшая задержка чтобы не прыгнуть сразу после толчка мяча
-		await get_tree().create_timer(0.05).timeout
 
 	var direction := Input.get_axis("p2a", "p2d")
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-	
-	move_and_slide()
-	
-	# Толкаем мячи после перемещения
-	push_balls()
 
-func push_balls():
-	# Получаем все объекты, с которыми столкнулся игрок
-	for i in range(get_slide_collision_count()):
-		var collision = get_slide_collision(i)
-		var collider = collision.get_collider()
-		
-		# Проверяем, что это RigidBody2D
-		if collider is RigidBody2D:
-			# Вычисляем нормаль столкновения, чтобы толкать мяч в правильном направлении
-			var normal = collision.get_normal()
-			
-			# Если мяч сверху - толкаем в сторону, а не вверх
-			if normal.y < -0.5:  # Столкновение сверху
-				# Толкаем в сторону движения игрока
-				var horizontal_push = Vector2(velocity.x * 0.5, 0)
-				if horizontal_push.length() < 10:
-					horizontal_push = Vector2(sign(velocity.x) * 50, 0) if velocity.x != 0 else Vector2(50, 0)
-				collider.apply_central_impulse(horizontal_push)
-			else:
-				# Обычный толчок
-				var push_direction = normal
-				collider.apply_central_impulse(push_direction * push_force)
+	move_and_slide()
+	_hit_balls()
+
+
+func _hit_balls() -> void:
+	for body in push_area.get_overlapping_bodies():
+		if body is RigidBody2D:
+			_bounce_ball(body)
+
+
+func _bounce_ball(ball: RigidBody2D) -> void:
+	var to_ball := ball.global_position - global_position
+	var dist := to_ball.length()
+	var normal := to_ball / dist if dist > 0.01 else Vector2.UP
+
+	if dist < HIT_RADIUS:
+		ball.global_position = global_position + normal * HIT_RADIUS
+
+	var rel_vel := ball.linear_velocity - velocity
+	var approach := rel_vel.dot(normal)
+	if approach >= 0.0:
+		return
+
+	ball.linear_velocity -= (1.0 + BOUNCE) * approach * normal
+	ball.linear_velocity += velocity * PLAYER_TRANSFER
+
+	var speed := ball.linear_velocity.length()
+	if speed < MIN_HIT_SPEED:
+		ball.linear_velocity = normal * MIN_HIT_SPEED + velocity * PLAYER_TRANSFER
+		speed = ball.linear_velocity.length()
+	if speed > MAX_HIT_SPEED:
+		ball.linear_velocity *= MAX_HIT_SPEED / speed
