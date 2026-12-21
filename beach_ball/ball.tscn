@@ -1,25 +1,16 @@
 [gd_scene format=3 uid="uid://brrqlcfxqxfgf"]
 
-[ext_resource type="Script" uid="uid://cqqvhw4hy36xd" path="res://ball.gd" id="1_41u45"]
-[ext_resource type="Texture2D" uid="uid://cah25yiinraj" path="res://image/ball.jpg" id="1_x8fbi"]
+[ext_resource type="Script" path="res://ball.gd" id="1_ball"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_41u45"]
-friction = 0.05
-bounce = 0.65
+[sub_resource type="CircleShape2D" id="Circle_ball"]
+radius = 28.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_fmt04"]
-radius = 61.400326
-
-[node name="RigidBody2D" type="RigidBody2D" unique_id=521045516]
+[node name="Ball" type="CharacterBody2D"]
+process_physics_priority = 10
 collision_layer = 2
-collision_mask = 1
-mass = 0.35
-physics_material_override = SubResource("PhysicsMaterial_41u45")
-script = ExtResource("1_41u45")
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_ball")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141624952]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("1_x8fbi")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=153326167]
-shape = SubResource("CircleShape2D_fmt04")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_ball")

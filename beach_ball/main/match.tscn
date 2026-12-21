@@ -1,67 +1,86 @@
 [gd_scene format=3 uid="uid://dm3d4hcyalqnq"]
 
-[ext_resource type="Texture2D" uid="uid://b0wuplso6j44p" path="res://image/beach.png" id="1_f162v"]
-[ext_resource type="Script" uid="uid://c57vt3btnbsfv" path="res://main/match.gd" id="1_kxai0"]
-[ext_resource type="PackedScene" uid="uid://1i353dfjaghv" path="res://main/p_1.tscn" id="2_h8n35"]
-[ext_resource type="PackedScene" uid="uid://c4uxrpsm5lv53" path="res://main/p_2.tscn" id="3_6ll1t"]
-[ext_resource type="PackedScene" uid="uid://brrqlcfxqxfgf" path="res://ball.tscn" id="4_6ll1t"]
+[ext_resource type="Script" path="res://main/match.gd" id="1_match"]
+[ext_resource type="Texture2D" path="res://image/beach.png" id="2_beach"]
+[ext_resource type="Script" path="res://main/court.gd" id="3_court"]
+[ext_resource type="PackedScene" path="res://main/p_1.tscn" id="4_p1"]
+[ext_resource type="PackedScene" path="res://main/p_2.tscn" id="5_p2"]
+[ext_resource type="PackedScene" path="res://ball.tscn" id="6_ball"]
+[ext_resource type="PackedScene" path="res://main/match_hud.tscn" id="7_hud"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmt04"]
-size = Vector2(120, 378)
+[sub_resource type="RectangleShape2D" id="Rectangle_floor"]
+size = Vector2(1184, 36)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rp28k"]
-size = Vector2(128300, 19)
+[sub_resource type="RectangleShape2D" id="Rectangle_wall"]
+size = Vector2(32, 550)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogysd"]
-size = Vector2(535.5, 121)
+[sub_resource type="RectangleShape2D" id="Rectangle_ceiling"]
+size = Vector2(1248, 24)
 
-[node name="Match" type="Node2D" unique_id=809752690]
-script = ExtResource("1_kxai0")
+[sub_resource type="RectangleShape2D" id="Rectangle_net"]
+size = Vector2(22, 176)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1892791912]
-position = Vector2(-0.9999523, 1.4999716)
-scale = Vector2(1.0633334, 0.89374995)
-texture = ExtResource("1_f162v")
+[sub_resource type="RectangleShape2D" id="Rectangle_divider"]
+size = Vector2(22, 332)
 
-[node name="setka" type="StaticBody2D" parent="." unique_id=2114336522]
+[node name="Match" type="Node2D"]
+script = ExtResource("1_match")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="setka" unique_id=1746118624]
-position = Vector2(0, 167)
-shape = SubResource("RectangleShape2D_fmt04")
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_beach")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="setka" unique_id=1432975796]
-position = Vector2(-1, 362)
-shape = SubResource("RectangleShape2D_rp28k")
+[node name="CourtArt" type="Node2D" parent="."]
+script = ExtResource("3_court")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="setka" unique_id=1004911873]
-position = Vector2(642, -269)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_rp28k")
+[node name="Floor" type="StaticBody2D" parent="." groups=["court_floor"]]
+position = Vector2(640, 632)
+collision_mask = 0
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="setka" unique_id=1555880888]
-position = Vector2(-648, -275)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_rp28k")
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("Rectangle_floor")
 
-[node name="p2 goal" type="Area2D" parent="." unique_id=1481904481]
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="p2 goal" unique_id=909113871]
-position = Vector2(335, 301)
-shape = SubResource("RectangleShape2D_ogysd")
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(32, 375)
+shape = SubResource("Rectangle_wall")
 
-[node name="p1 goal2" type="Area2D" parent="." unique_id=236249923]
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1248, 375)
+shape = SubResource("Rectangle_wall")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="p1 goal2" unique_id=3120082]
-position = Vector2(-335, 298)
-shape = SubResource("RectangleShape2D_ogysd")
+[node name="Ceiling" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 94)
+shape = SubResource("Rectangle_ceiling")
 
-[node name="P1" parent="." unique_id=936484000 instance=ExtResource("2_h8n35")]
-position = Vector2(-415, 243)
+[node name="Net" type="StaticBody2D" parent="." groups=["court_net"]]
+position = Vector2(640, 526)
+collision_mask = 0
 
-[node name="P2" parent="." unique_id=1760641945 instance=ExtResource("3_6ll1t")]
-position = Vector2(456, 229)
+[node name="Shape" type="CollisionShape2D" parent="Net"]
+shape = SubResource("Rectangle_net")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1070289038]
+[node name="PlayerDivider" type="StaticBody2D" parent="."]
+position = Vector2(640, 272)
+collision_layer = 8
+collision_mask = 0
 
-[node name="RigidBody2D" parent="." unique_id=521045516 instance=ExtResource("4_6ll1t")]
-position = Vector2(-258, -238)
+[node name="Shape" type="CollisionShape2D" parent="PlayerDivider"]
+shape = SubResource("Rectangle_divider")
+
+[node name="P1" parent="." instance=ExtResource("4_p1")]
+
+[node name="P2" parent="." instance=ExtResource("5_p2")]
+
+[node name="Ball" parent="." instance=ExtResource("6_ball")]
+
+[node name="Effects" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

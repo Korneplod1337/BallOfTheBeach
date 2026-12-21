@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main/player.gd" id="1_player"]
+
+[sub_resource type="CircleShape2D" id="Circle_player"]
+radius = 41.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 9
+floor_snap_length = 4.0
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_player")

@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main/match_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Style_status"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.17, 0.23, 0.94)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+content_margin_left = 36.0
+content_margin_top = 25.0
+content_margin_right = 36.0
+content_margin_bottom = 25.0
+bg_color = Color(0.06, 0.17, 0.23, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.63, 0.65, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+shadow_color = Color(0.02, 0.07, 0.11, 0.55)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+bg_color = Color(0.12, 0.31, 0.38, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="Style_hover"]
+bg_color = Color(0.19, 0.43, 0.48, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="Style_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.48, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="Theme" id="Theme_hud"]
+default_font_size = 20
+Button/colors/font_color = Color(1, 0.95, 0.84, 1)
+Button/colors/font_focus_color = Color(1, 0.95, 0.84, 1)
+Button/colors/font_hover_color = Color(1, 1, 0.93, 1)
+Button/styles/focus = SubResource("Style_focus")
+Button/styles/hover = SubResource("Style_hover")
+Button/styles/normal = SubResource("Style_button")
+Button/styles/pressed = SubResource("Style_hover")
+Label/colors/font_color = Color(1, 0.95, 0.84, 1)
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Interface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("Theme_hud")
+
+[node name="LeftName" type="Label" parent="Interface"]
+offset_left = 212.0
+offset_top = 23.0
+offset_right = 403.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(1, 0.68, 0.43, 1)
+theme_override_font_sizes/font_size = 28
+text = "ИГРОК 1"
+horizontal_alignment = 2
+
+[node name="LeftScore" type="Label" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 416.0
+offset_right = 528.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 0.68, 0.43, 1)
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MatchType" type="Label" parent="Interface"]
+offset_left = 537.0
+offset_top = 13.0
+offset_right = 743.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 20
+text = "BEACH BALL
+ДО 7 ОЧКОВ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightScore" type="Label" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 752.0
+offset_right = 864.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.41, 0.91, 0.92, 1)
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightName" type="Label" parent="Interface"]
+offset_left = 877.0
+offset_top = 23.0
+offset_right = 1068.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.41, 0.91, 0.92, 1)
+theme_override_font_sizes/font_size = 28
+text = "ИГРОК 2"
+
+[node name="LeftKeys" type="Label" parent="Interface"]
+offset_left = 50.0
+offset_top = 632.0
+offset_right = 490.0
+offset_bottom = 707.0
+theme_override_colors/font_color = Color(0.14, 0.15, 0.17, 1)
+text = "A / D  —  бег     W  —  прыжок"
+vertical_alignment = 1
+
+[node name="Shortcuts" type="Label" parent="Interface"]
+offset_left = 490.0
+offset_top = 632.0
+offset_right = 790.0
+offset_bottom = 707.0
+theme_override_colors/font_color = Color(0.14, 0.15, 0.17, 1)
+theme_override_font_sizes/font_size = 17
+text = "Esc  —  пауза     R  —  заново"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightKeys" type="Label" parent="Interface"]
+offset_left = 790.0
+offset_top = 632.0
+offset_right = 1230.0
+offset_bottom = 707.0
+theme_override_colors/font_color = Color(0.14, 0.15, 0.17, 1)
+text = "← / →  —  бег     ↑  —  прыжок
+или J / L и I"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Status" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+offset_left = 440.0
+offset_top = 128.0
+offset_right = 840.0
+offset_bottom = 181.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_status")
+
+[node name="StatusText" type="Label" parent="Interface/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Overlay" type="ColorRect" parent="Interface"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.15, 0.21, 0.63)
+
+[node name="Center" type="CenterContainer" parent="Interface/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -18.0
+
+[node name="Card" type="PanelContainer" parent="Interface/Overlay/Center"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Stack" type="VBoxContainer" parent="Interface/Overlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Kicker" type="Label" parent="Interface/Overlay/Center/Card/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41, 0.91, 0.92, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Interface/Overlay/Center/Card/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+horizontal_alignment = 1
+
+[node name="Details" type="Label" parent="Interface/Overlay/Center/Card/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(568, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Primary" type="Button" parent="Interface/Overlay/Center/Card/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 53)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+
+[node name="Secondary" type="Button" parent="Interface/Overlay/Center/Card/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 43)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Tertiary" type="Button" parent="Interface/Overlay/Center/Card/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 43)
+layout_mode = 2
+size_flags_horizontal = 4

@@ -1,34 +1,18 @@
 [gd_scene format=3 uid="uid://c4uxrpsm5lv53"]
 
-[ext_resource type="Texture2D" uid="uid://6e7l4tdfsqf7" path="res://image/p2.png" id="1_qosft"]
-[ext_resource type="Script" uid="uid://dd1knvmb8icc2" path="res://main/p_2.gd" id="1_sjdd3"]
+[ext_resource type="PackedScene" path="res://main/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" path="res://image/p2.png" id="2_sprite"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_sjdd3"]
-radius = 167.14664
+[sub_resource type="AtlasTexture" id="Atlas_sprite"]
+atlas = ExtResource("2_sprite")
+region = Rect2(46, 49, 268, 280)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_jv68p"]
-radius = 220.22716
+[node name="P2" instance=ExtResource("1_player")]
+left_action = &"p2_left"
+right_action = &"p2_right"
+jump_action = &"p2_jump"
 
-[node name="P2" type="CharacterBody2D" unique_id=936484000]
-scale = Vector2(0.5, 0.5)
-collision_layer = 4
-collision_mask = 1
-script = ExtResource("1_sjdd3")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010879537]
-position = Vector2(3.9999995, 9)
-scale = Vector2(1.6722223, 1.6722223)
-texture = ExtResource("1_qosft")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1192490847]
-position = Vector2(-1, 11)
-shape = SubResource("CircleShape2D_sjdd3")
-
-[node name="PushArea" type="Area2D" parent="." unique_id=789446301]
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea" unique_id=1360853889]
-position = Vector2(0, 12)
-shape = SubResource("CircleShape2D_jv68p")
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 3)
+scale = Vector2(0.31, 0.31)
+texture = SubResource("Atlas_sprite")
